@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест 2 ярда - Сцена 7</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Специальные стили для сцены разработки */
+    .dev-atmosphere {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Эффект мониторного свечения */
+    .monitor-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 255, 0, 0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Строки кода на мониторах (статичные) */
+    .code-display {
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 40%;
+      background: rgba(0, 30, 0, 0.7);
+      border: 2px solid #0f0;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+      padding: 20px;
+      font-family: 'Courier New', monospace;
+      color: #0f0;
+      font-size: 16px;
+      overflow: hidden;
+      z-index: 4;
+      backdrop-filter: blur(2px);
+    }
+
+    .code-line-static {
+      margin: 5px 0;
+      white-space: nowrap;
+      animation: none;
+      text-shadow: 0 0 5px #0f0;
+    }
+
+    /* Клавиатурный клик-эффект */
+    .keyboard-click {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(0, 255, 0, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: clickRipple 0.5s ease-out forwards;
+      z-index: 100;
+    }
+
+    @keyframes clickRipple {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(10);
+        opacity: 0;
+      }
+    }
+
+    /* Стили для красных ошибок */
+    .error-flash {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 0, 0, 0.1);
+      pointer-events: none;
+      animation: errorFlash 0.3s ease;
+      z-index: 10;
+    }
+
+    @keyframes errorFlash {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    /* Мем с котом */
+    .cat-meme {
+      position: absolute;
+      top: 10%;
+      right: 5%;
+      width: 150px;
+      height: 150px;
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #0f0;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .cat-meme img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .cat-meme-text {
+      color: #0f0;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin-top: 5px;
+      text-shadow: 0 0 5px #0f0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Затемнение для фокуса на викторине */
+    .quiz-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .quiz-overlay.active {
+      opacity: 1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <!-- Параллакс фон будет добавлен скриптом -->
+
+  <!-- Эффект матрицы (подвижный) -->
+  <div class="code-rain" id="code-rain"></div>
+
+  <!-- Атмосферные эффекты -->
+  <div class="monitor-glow"></div>
+
+  <!-- Статичный дисплей с кодом (имитация монитора) -->
+  <div class="code-display" id="code-display">
+    <div class="code-line-static">> system.boot()...</div>
+    <div class="code-line-static">> loading flower_protection_module...</div>
+    <div class="code-line-static">> error: push_notification_service failed</div>
+    <div class="code-line-static" style="color: #ff0000;">> CRITICAL: flower_wilting_algorithm crashed</div>
+    <div class="code-line-static">> attempting recovery...</div>
+    <div class="code-line-static">> recompiling...</div>
+    <div class="code-line-static">> [====================] 100%</div>
+    <div class="code-line-static" style="color: #00ff00;">> success! waiting for user input...</div>
+  </div>
+
+  <!-- Мем с котом -->
+  <div class="cat-meme">
+    <div style="font-size: 60px;">🐱</div>
+    <div class="cat-meme-text">It works on my machine</div>
+  </div>
+
+  <!-- Красные ошибки (появляются периодически) -->
+  <div class="error-flash" id="error-flash" style="display: none;"></div>
+
+  <!-- Затемнение для викторины -->
+  <div class="quiz-overlay" id="quiz-overlay"></div>
+
+  <!-- Викторина -->
+  <div class="quiz-container hidden" id="quiz-container" style="z-index: 50;">
+    <div class="quiz-question">
+      Что делать разработчику в первую очередь, если после добавления функции «Пуш-уведомление о поливке» всё приложение перестало открываться?
+    </div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="1" data-feedback="Не культурно и не эффективно. Надо фиксить, а не искать виноватых.">
+        1. Написать гневный пост в корпоративный чат, что дизайнеры сломали прод.
+      </div>
+      <div class="quiz-option" data-value="2" data-feedback="Правильно! Локализация проблемы — основа основ. Убрал новый код — приложение работает. Значит, проблема в новой функции. Будем дебажить.">
+        2. Закомментировать новый код и проверить, стабильна ли предыдущая версия (откатиться).
+      </div>
+      <div class="quiz-option" data-value="3" data-feedback="Плохой тон. Это гарантированно вернется багом на проде в пятницу вечером.">
+        3. Сказать, что всё работает, и закоммитить код как есть, надеясь, что тестировщики не заметят.
+      </div>
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+
+  <!-- Кнопка далее -->
+  <div class="next-button-container hidden" id="btn-next-container">
+    <button class="btn btn-next" onclick="goToNextSceneWithFade('scene8.html')">далее</button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  let quizActive = false;
+  let errorInterval;
+  let codeRainInterval;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Устанавливаем параллакс для фона разработки
+    setupParallax('scene', 'bg-dev');
+
+    // Создаем усиленный эффект матрицы
+    createIntensiveCodeRain('code-rain', 80);
+
+    // Запускаем периодические ошибки
+    startErrorEffects();
+
+    // Настраиваем викторину с правильным ответом "2" (откатиться)
+    setupQuiz('quiz-container', '2', function() {
+      document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+      document.getElementById('btn-next-container').classList.remove('hidden');
+      // Останавливаем эффекты ошибок при правильном ответе
+      stopErrorEffects();
+    });
+
+    // Добавляем эффект кликов по клавиатуре
+    setupKeyboardClicks();
+  });
+
+  // Усиленная версия создания кодового дождя
+  function createIntensiveCodeRain(containerId, count = 80) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const chars = '0   1アイ ウエ オカ キ ク ケ コ サ シ スセ ソ タ チ ツ テ ト ナニヌ ネ ノ ハ ヒ';
+    const colors = ['#0f0', '#0f0', '#0f0', '#0f0', '#0f0', '#0f0', '#0f0', '#ff0', '#f00'];
+
+    for (let i = 0; i < count; i++) {
+      const codeLine = document.createElement('div');
+      codeLine.className = 'code-line';
+      codeLine.style.left = Math.random() * 100 + '%';
+      codeLine.style.animationDuration = (Math.random() * 3 + 1.5) + 's';
+      codeLine.style.animationDelay = Math.random() * 2 + 's';
+      codeLine.style.fontSize = (Math.random() * 10 + 14) + 'px';
+      codeLine.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+      let line = '';
+      const length = Math.floor(Math.random() * 30) + 15;
+      for (let j = 0; j < length; j++) {
+        line += chars[Math.floor(Math.random() * chars.length)];
+      }
+      codeLine.textContent = line;
+      container.appendChild(codeLine);
+    }
+  }
+
+  // Эффекты ошибок
+  function startErrorEffects() {
+    errorInterval = setInterval(() => {
+      // Случайно показываем красную вспышку
+      if (Math.random() > 0.7) {
+        const errorFlash = document.getElementById('error-flash');
+        errorFlash.style.display = 'block';
+
+        // Обновляем текст на дисплее с ошибкой
+        const codeDisplay = document.getElementById('code-display');
+        const errorLines = [
+          '> !!! CRITICAL ERROR: null pointer exception',
+          '> push_notification_service crashed',
+          '> flower_protection_module failed to respond',
+          '> 500 Internal Server Error',
+          '> Connection timeout',
+          '> OutOfMemoryError: heap space'
+        ];
+
+        // Добавляем красную строку в дисплей
+        const newError = document.createElement('div');
+        newError.className = 'code-line-static';
+        newError.style.color = '#ff0000';
+        newError.style.animation = 'errorPulse 0.5s';
+        newError.textContent = '> ' + errorLines[Math.floor(Math.random() * errorLines.length)];
+
+        // Удаляем старую ошибку, если много строк
+        if (codeDisplay.children.length > 10) {
+          codeDisplay.removeChild(codeDisplay.children[1]);
+        }
+        codeDisplay.appendChild(newError);
+
+        setTimeout(() => {
+          errorFlash.style.display = 'none';
+        }, 300);
+      }
+    }, 3000);
+  }
+
+  function stopErrorEffects() {
+    if (errorInterval) {
+      clearInterval(errorInterval);
+    }
+    // Показываем успешный статус
+    const codeDisplay = document.getElementById('code-display');
+    const successMsg = document.createElement('div');
+    successMsg.className = 'code-line-static';
+    successMsg.style.color = '#00ff00';
+    successMsg.style.animation = 'none';
+    successMsg.textContent = '> BUG FIXED! System stable. Ready for testing.';
+    codeDisplay.appendChild(successMsg);
+  }
+
+  // Эффект кликов по клавиатуре
+  function setupKeyboardClicks() {
+    document.addEventListener('click', function(e) {
+      if (!quizActive) {
+        const clickEffect = document.createElement('div');
+        clickEffect.className = 'keyboard-click';
+        clickEffect.style.left = (e.clientX - 10) + 'px';
+        clickEffect.style.top = (e.clientY - 10) + 'px';
+        document.body.appendChild(clickEffect);
+
+        setTimeout(() => {
+          clickEffect.remove();
+        }, 500);
+      }
+    });
+  }
+
+  function handleSceneClick() {
+    // В этой сцене нет персонажей, поэтому клик просто показывает викторину
+    const quiz = document.getElementById('quiz-container');
+    const overlay = document.getElementById('quiz-overlay');
+
+    if (quiz.classList.contains('hidden')) {
+      // Показываем затемнение
+      overlay.classList.add('active');
+
+      // Показываем викторину с задержкой для плавности
+      setTimeout(() => {
+        showQuiz('quiz-container');
+        quizActive = true;
+      }, 300);
+    }
+  }
+
+  // Вешаем обработчик клика на всю сцену
+  document.getElementById('scene').addEventListener('click', function(e) {
+    // Не активируем викторину при клике на кнопки
+    if (e.target.tagName === 'BUTTON' || e.target.closest('.quiz-option')) return;
+    if (!quizActive) {
+      handleSceneClick();
+    }
+  });
+
+  // Очищаем интервалы при уходе со страницы
+  window.addEventListener('beforeunload', function() {
+    if (errorInterval) {
+      clearInterval(errorInterval);
+    }
+    if (codeRainInterval) {
+      clearInterval(codeRainInterval);
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест 2 ярда - Сцена 2</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #olya-speech2 {
+            max-width: 700px;
+            text-wrap: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="scene" id="scene">
+    <!-- Параллакс фон -->
+
+    <!-- Персонаж Оля (вид сзади) -->
+    <img src="images/character_olya_back.png"
+         class="character character-center hidden"
+         id="character-olya-back"
+         alt="Оля со спины">
+
+    <!-- Облако речи -->
+    <div class="speech-bubble speech-bubble-center hidden" id="olya-speech2" style="top: 10%; left: 30%;">
+        У нас срочная амбиция! Новый продукт! Он должен быть привязан к празднованию 8 марта. А что у нас 8 марта
+        происходит? Правильно, все мужики покупают цветы! Новый продукт - Защита цветов от завядания!
+        <br>
+        Я в вас верю!
+        Целую, я в Китай!
+    </div>
+
+    <!-- Кнопка далее -->
+    <div class="next-button-container hidden" id="btn-next-container">
+        <button class="btn btn-next" onclick="goToNextSceneWithFade('scene3.html')">далее</button>
+    </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        setupParallax('scene', 'bg-zoom');
+    });
+
+    function handleSceneClick() {
+        const character = document.getElementById('character-olya-back');
+
+        if (character.classList.contains('hidden')) {
+            showCharacter('character-olya-back', 'center');
+
+            setTimeout(() => {
+                showElementWithAnimation('olya-speech2');
+
+
+                setTimeout(() => {
+                    document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+                    document.getElementById('btn-next-container').classList.remove('hidden');
+
+                }, 3000);
+            }, 500);
+        }
+    }
+
+    document.getElementById('scene').addEventListener('click', handleSceneClick);
+</script>
+</body>
+</html>

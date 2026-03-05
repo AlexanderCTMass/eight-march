@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест 2 ярда - Сцена 6</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #masha-speech {
+      max-width: 750px;
+      text-wrap: auto;
+    }
+
+    /* Стили для кода на фоне (дополнительный эффект) */
+    .code-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.15;
+      font-family: 'Courier New', monospace;
+      color: #00ff00;
+      overflow: hidden;
+    }
+
+    .code-element {
+      position: absolute;
+      font-size: 14px;
+      white-space: nowrap;
+      animation: floatCode 20s linear infinite;
+    }
+
+    @keyframes floatCode {
+      0% {
+        transform: translateY(100%) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100%) translateX(20px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <!-- Параллакс фон будет добавлен скриптом -->
+
+  <!-- Дополнительные элементы кода для атмосферы -->
+  <div class="code-elements" id="code-elements"></div>
+
+  <!-- Персонаж Маша -->
+  <img src="images/character_masha.png"
+       class="character character-left hidden"
+       id="character-masha"
+       alt="Маша"
+  style="left: 20%">
+
+  <!-- Облако речи -->
+  <div class="speech-bubble speech-bubble-left hidden" id="masha-speech">
+    Так, дизайнеры молодцы, но я должна описать логику разработчикам. Самый важный момент — это уведомления. Нам нужно решить, когда приложение поймет, что цветы завяли, чтобы прислать предупреждение. Как нам описать это событие?
+  </div>
+
+  <!-- Викторина -->
+  <div class="quiz-container hidden" id="quiz-container">
+    <div class="quiz-question">
+      Какое системное событие должно триггерить отправку push-уведомления «Цветы завядают, добавьте порошок!»?
+    </div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="1" data-feedback="Логично. Мы продаем порошок. Мы знаем, что его действие рассчитано на 48 часов. По таймеру отправляем уведомление, что пора докупить или добавить новую дозу. Это четкое бизнес-правило.">
+        1. Истекло 48 часов с момента активации пакетика в приложении.
+      </div>
+      <div class="quiz-option" data-value="2" data-feedback="Это ручное действие. Пользователь может забыть. Нам нужна автоматизация, чтобы зарабатывать, а не перекладывать ответственность на юзера.">
+        2. Пользователь сам нажал кнопку «Проверить» в приложении.
+      </div>
+      <div class="quiz-option" data-value="3" data-feedback="Это хардвер. Мы не делаем вазы, мы делаем порошок и софт к нему. Системный аналитик должен мыслить в рамках имеющихся данных, а не выдумывать несуществующие датчики.">
+        3. Датчик в «умной вазе» (которую мы, кстати, еще не произвели) зафиксировал низкий уровень влажности.
+      </div>
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+
+  <!-- Кнопка далее -->
+  <div class="next-button-container hidden" id="btn-next-container">
+    <button class="btn btn-next" onclick="goToNextSceneWithFade('scene7.html')">далее</button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  let clickCount = 0;
+  let quizActive = false;
+  let codeAnimationInterval;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Устанавливаем параллакс для фона системной аналитики
+    setupParallax('scene', 'bg-code');
+
+    // Создаем плавающие элементы кода
+    createFloatingCode();
+
+    // Настраиваем викторину с правильным ответом "1" (48 часов)
+    setupQuiz('quiz-container', '1', function() {
+      document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+      document.getElementById('btn-next-container').classList.remove('hidden');
+    });
+  });
+
+  // Функция для создания плавающих элементов кода
+  function createFloatingCode() {
+    const container = document.getElementById('code-elements');
+    const codeSnippets = [
+      'if (timeSinceActivation >= 48) { sendNotification(); }',
+      'function checkFlowerStatus() { return timeElapsed; }',
+      'const EXPIRATION_TIME = 48 * 60 * 60 * 1000;',
+      'db.query("SELECT * FROM activations WHERE status = active")',
+      'pushNotification.send("Цветы завядают");',
+      'class FlowerProtection { constructor() { this.timer = 48; } }',
+      'useEffect(() => { checkExpiration(); }, [time]);',
+      '{"event": "flower_wilting", "time": 48}',
+      'if (user.lastActivation + 48 < Date.now()) { alert(); }',
+      'System.out.println("Пора добавить порошок");',
+      'console.log("48 hours passed");',
+      'UPDATE users SET notification_sent = true;'
+    ];
+
+    for (let i = 0; i < 20; i++) {
+      const codeEl = document.createElement('div');
+      codeEl.className = 'code-element';
+      codeEl.style.left = Math.random() * 100 + '%';
+      codeEl.style.animationDuration = (Math.random() * 10 + 15) + 's';
+      codeEl.style.animationDelay = Math.random() * 10 + 's';
+      codeEl.style.fontSize = (Math.random() * 6 + 12) + 'px';
+      codeEl.style.opacity = Math.random() * 0.5 + 0.1;
+      codeEl.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+      container.appendChild(codeEl);
+    }
+  }
+
+  function handleSceneClick() {
+    const character = document.getElementById('character-masha');
+
+    // Если викторина активна, не обрабатываем клики на сцену
+    if (quizActive) return;
+
+    clickCount++;
+
+    if (clickCount === 1) {
+      if (character.classList.contains('hidden')) {
+        // Показываем персонажа Машу слева
+        showCharacter('character-masha', 'left');
+
+        // Через 500мс показываем облако речи
+        setTimeout(() => {
+          showElementWithAnimation('masha-speech');
+        }, 500);
+      }
+    }
+
+    if (clickCount === 2) {
+      // Прячем речь и показываем викторину
+      setTimeout(() => {
+        hideElementWithAnimation('masha-speech');
+
+        // Небольшая задержка перед показом викторины
+        setTimeout(() => {
+          showQuiz('quiz-container');
+          quizActive = true; // Викторина стала активной
+        }, 300);
+      }, 500);
+    }
+  }
+
+  // Вешаем обработчик клика на всю сцену
+  document.getElementById('scene').addEventListener('click', handleSceneClick);
+
+  // Очищаем при уходе со страницы
+  window.addEventListener('beforeunload', function() {
+    if (codeAnimationInterval) {
+      clearInterval(codeAnimationInterval);
+    }
+  });
+</script>
+</body>
+</html>

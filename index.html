@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест 2 ярда - Сцена 1</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="scene" id="scene">
+    <!-- Параллакс фон будет добавлен скриптом -->
+
+    <!-- Персонаж Игорь -->
+    <img src="images/character_igor.png"
+         class="character character-left hidden"
+         id="character-igor"
+         alt="Игорь"
+         style="left: 20%;">
+
+    <!-- Облако речи Игоря -->
+    <div class="speech-bubble speech-bubble-left hidden" id="igor-speech">
+        Оля! Скоро 8 марта! Нужно срочно заработать 2 ярда! Я знаю ты и твоя команда всё сможете! Удачи! и кстати, с наступающим!
+    </div>
+
+    <!-- Персонаж Оля -->
+    <img src="images/character_olya.png"
+         class="character character-right hidden"
+         id="character-olya"
+         alt="Оля">
+
+    <!-- Кнопки выбора -->
+    <div class="button-container hidden" id="choice-buttons">
+        <button class="btn btn-secondary btn-bounce" id="btn-skip">Забить болт</button>
+        <button class="btn btn-primary" id="btn-team">Созвать команду</button>
+    </div>
+
+    <!-- Облако речи Оли -->
+    <div class="speech-bubble speech-bubble-center hidden" id="olya-speech">
+        Лучшая команда срочный созвон!
+    </div>
+
+    <!-- Кнопка далее -->
+    <div class="next-button-container hidden" id="btn-next-container">
+        <button class="btn btn-next" onclick="goToNextSceneWithFade('scene2.html')">далее</button>
+    </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+    let clickCount = 0;
+    let igorSpeechTimer, olyaAppearTimer;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Устанавливаем параллакс
+        setupParallax('scene', 'bg-office');
+
+        const skipBtn = document.getElementById('btn-skip');
+
+        // Настройка убегающей кнопки
+        skipBtn.addEventListener('mouseenter', function(e) {
+            const maxX = 1000;
+            const maxY = 90;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            this.style.position = 'absolute';
+            this.style.left = randomX + 'px';
+            this.style.top = randomY + 'px';
+            this.style.transition = 'all 0.2s ease';
+        });
+
+        // Обработка кнопки "Созвать команду"
+        document.getElementById('btn-team').addEventListener('click', function() {
+            // Прячем кнопки
+            document.getElementById('choice-buttons').classList.remove('button-container-visible');
+
+            // Показываем речь Оли
+            setTimeout(() => {
+                showElementWithAnimation('olya-speech');
+            }, 500);
+
+            // Показываем кнопку далее через 2 секунды
+            setTimeout(() => {
+                document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+            }, 2500);
+        });
+    });
+
+    function handleSceneClick() {
+        clickCount++;
+
+        if (clickCount === 1) {
+            // Появляется Игорь
+            showCharacter('character-igor', 'left');
+
+            // Через 1 секунду появляется облако речи
+            igorSpeechTimer = setTimeout(() => {
+                showElementWithAnimation('igor-speech');
+            }, 1000);
+        }
+
+        if (clickCount === 2) {
+            // Очищаем таймеры
+            clearTimeout(igorSpeechTimer);
+
+            // Игорь исчезает
+            hideCharacter('character-igor', 'left');
+            hideElementWithAnimation('igor-speech');
+
+            // Появляется Оля
+            olyaAppearTimer = setTimeout(() => {
+                showCharacter('character-olya', 'right');
+
+                // Показываем кнопки
+                setTimeout(() => {
+                    showChoiceButtons('choice-buttons');
+                }, 500);
+            }, 500);
+        }
+
+        if (clickCount >= 3) {
+            document.getElementById('btn-next-container').classList.remove('hidden')
+        }
+    }
+
+    // Вешаем обработчик клика на всю сцену
+    document.getElementById('scene').addEventListener('click', function(e) {
+        // Предотвращаем срабатывание при клике на кнопки
+        if (e.target.tagName === 'BUTTON') return;
+        handleSceneClick();
+    });
+</script>
+</body>
+</html>

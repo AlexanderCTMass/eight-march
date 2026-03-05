@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест 2 ярда - Сцена 3</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #tanya-speech {
+      max-width: 700px;
+      text-wrap: auto;
+    }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <!-- Параллакс фон -->
+
+  <!-- Персонаж Таня -->
+  <img src="images/character_tanya.png"
+       class="character character-right hidden"
+       id="character-tanya"
+       alt="Таня">
+
+  <!-- Облако речи -->
+  <div class="speech-bubble speech-bubble-right hidden" id="tanya-speech" style="top: 10%; left: 25%;">
+    Так, народ, стоп! Прежде чем бежать рисовать и кодить, давайте подумаем головой. Мы создаем защиту от завядания. А какая у нас основная продуктово-методологическая стратегия? Ведь если мы просто нальем химии в воду — это одно. А если будем продавать подписку на "умную вазу"? Что проверяем в первую очередь?
+  </div>
+
+  <!-- Викторина -->
+  <div class="quiz-container hidden" id="quiz-container">
+    <div class="quiz-question">
+      Согласно методологии Lean Startup, что нужно сделать в первую очередь для проверки идеи «Защиты цветов от завядания»?
+    </div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="1" data-feedback="Разработка — это дорого, нам надо проверить спрос дешевыми методами!">
+        1. Нанять команду разработчиков для создания идеального мобильного приложения.
+      </div>
+      <div class="quiz-option" data-value="2" data-feedback="Нет, цветы дарят мужчины, а страдают от их завядания часто тоже мужчины. Ошиблись с сегментом!">
+        2. Провести глубинное интервью с женщинами, которым дарят цветы.
+      </div>
+      <div class="quiz-option" data-value="3" data-feedback="Бинго! Landing page MVP — самый быстрый способ проверить, готов ли рынок платить за решение нашей проблемы!">
+        3. Запустить продажи по предзаказам на лендинге с минимальным описанием.
+      </div>
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+
+  <!-- Кнопка далее -->
+  <div class="next-button-container hidden" id="btn-next-container">
+    <button class="btn btn-next" onclick="goToNextSceneWithFade('scene4.html')">далее</button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  let clickCount = 0;
+  let quizActive = false;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    setupParallax('scene', 'bg-miro');
+    // Передаем функцию, которая покажет кнопку далее
+    setupQuiz('quiz-container', '3', function() {
+      document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+      document.getElementById('btn-next-container').classList.remove('hidden');
+    });
+  });
+
+  function handleSceneClick() {
+    const character = document.getElementById('character-tanya');
+
+    // Если викторина активна, не обрабатываем клики на сцену
+    if (quizActive) return;
+
+    clickCount++;
+
+    if (clickCount === 1) {
+      if (character.classList.contains('hidden')) {
+        showCharacter('character-tanya', 'right');
+
+        setTimeout(() => {
+          showElementWithAnimation('tanya-speech');
+        }, 500);
+      }
+    }
+    if (clickCount === 2) {
+      setTimeout(() => {
+        hideElementWithAnimation('tanya-speech');
+        showQuiz('quiz-container');
+        quizActive = true; // Викторина стала активной
+      }, 500); // Уменьшил таймаут для более быстрого перехода
+    }
+  }
+
+  document.getElementById('scene').addEventListener('click', handleSceneClick);
+</script>
+</body>
+</html>

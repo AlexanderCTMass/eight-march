@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест 2 ярда - Сцена 8</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #tanya-test-speech, #evelina-speech {
+      max-width: 600px;
+      text-wrap: auto;
+    }
+
+    #tanya-test-speech {
+      top: 15%;
+      left: 10%;
+    }
+
+    #evelina-speech {
+      top: 15%;
+      right: 10%;
+    }
+
+    /* Стили для телефонов в руках у тестировщиц */
+    .phone-mockup {
+      position: absolute;
+      width: 60px;
+      height: 120px;
+      background: #111;
+      border-radius: 10px;
+      border: 2px solid #555;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .phone-screen {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 50px;
+      height: 90px;
+      background: #0a0a0a;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .phone-screen .app-icon {
+      width: 20px;
+      height: 20px;
+      background: #4CAF50;
+      border-radius: 5px;
+      margin: 5px auto;
+    }
+
+    .bug-indicator {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 10px;
+      height: 10px;
+      background: #f44336;
+      border-radius: 50%;
+      animation: bugPulse 1s infinite;
+    }
+
+    @keyframes bugPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    /* Чек-лист багов */
+    .bug-checklist {
+      position: absolute;
+      top: 5%;
+      left: 5%;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+      border-radius: 10px;
+      border: 2px solid #f44336;
+      font-family: 'Arial', sans-serif;
+      z-index: 6;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      max-width: 200px;
+    }
+
+    .bug-checklist h4 {
+      color: #f44336;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .bug-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 5px 0;
+      font-size: 12px;
+    }
+
+    .bug-checkbox {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #999;
+      border-radius: 4px;
+      background: white;
+    }
+
+    .bug-checkbox.checked {
+      background: #4CAF50;
+      border-color: #2e7d32;
+      position: relative;
+    }
+
+    .bug-checkbox.checked::after {
+      content: '✓';
+      color: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 12px;
+    }
+
+    /* Бейдж критического бага */
+    .critical-badge {
+      position: absolute;
+      top: 20%;
+      right: 5%;
+      background: #f44336;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+      animation: badgePulse 1.5s infinite;
+      z-index: 7;
+      box-shadow: 0 0 20px rgba(244, 67, 54, 0.5);
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <!-- Параллакс фон -->
+
+  <!-- Персонаж Таня (тестировщица) слева -->
+  <img src="images/character_tanya_test.png"
+       class="character character-right hidden character-sm"
+       id="character-tanya-test"
+       alt="Таня">
+
+  <!-- Персонаж Эвелина справа -->
+  <img src="images/character_evelina.png"
+       class="character character-left hidden character-sm"
+       id="character-evelina"
+       alt="Эвелина" style="left: 20%">
+
+  <!-- Телефоны в руках (будут позиционироваться относительно персонажей скриптом) -->
+  <div class="phone-mockup hidden" id="phone-tanya">
+    <div class="phone-screen">
+      <div class="app-icon"></div>
+      <div class="bug-indicator"></div>
+    </div>
+  </div>
+
+  <div class="phone-mockup hidden" id="phone-evelina">
+    <div class="phone-screen">
+      <div class="app-icon"></div>
+      <div class="bug-indicator"></div>
+    </div>
+  </div>
+
+  <!-- Чек-лист багов -->
+  <div class="bug-checklist hidden" id="bug-checklist">
+    <h4>🔍 Чек-лист тестирования</h4>
+    <div class="bug-item">
+      <div class="bug-checkbox checked"></div>
+      <span>Активация защиты (Android) ✓</span>
+    </div>
+    <div class="bug-item">
+      <div class="bug-checkbox checked"></div>
+      <span>Push-уведомления (Android) ✓</span>
+    </div>
+    <div class="bug-item">
+      <div class="bug-checkbox checked"></div>
+      <span>Активация защиты (iOS 12-15) ✓</span>
+    </div>
+    <div class="bug-item">
+      <div class="bug-checkbox"></div>
+      <span style="color: #f44336; font-weight: bold;">Активация защиты (iPhone 8) ❌</span>
+    </div>
+  </div>
+
+  <!-- Бейдж критического бага -->
+  <div class="critical-badge hidden" id="critical-badge">
+    ⚠️ CRITICAL BUG: iPhone 8 only
+  </div>
+
+  <!-- Облака речи -->
+  <div class="speech-bubble speech-bubble-left hidden" id="tanya-test-speech" style="top:40%">
+    Мы всё затестили! Почти! Остался один критический сценарий. Мы нажимаем кнопку "Активировать защиту", и приложение вылетает, но только на iPhone 8.
+  </div>
+
+  <div class="speech-bubble speech-bubble-right hidden" id="evelina-speech" style="top:50%">
+    Вопрос к вам: Как нам задокументировать этот баг, чтобы разработчики точно поняли проблему и не завернули его обратно?
+  </div>
+
+  <!-- Викторина -->
+  <div class="quiz-container hidden" id="quiz-container">
+    <div class="quiz-question">
+      Какое описание бага является профессиональным?
+    </div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="1" data-feedback="Это не баг-репорт, это эмоция. Разработчик не сможет воспроизвести.">
+        1. «Всё сломалось, почините побыстрее!»
+      </div>
+      <div class="quiz-option" data-value="2" data-feedback="Слишком размыто. 'Падает' — это как? А на каком айфоне? Версия какая? Такой репорт отправят на доработку.">
+        2. «Приложение падает на iOS. Сделайте как на андроиде».
+      </div>
+      <div class="quiz-option" data-value="3" data-feedback="Идеально! Четкие шаги, среда, ожидание/реальность. Разработчик сразу идет фиксить!">
+        3. «Steps to reproduce: 1. Зайти в приложение (iPhone 8, iOS 16). 2. Нажать кнопку "Активировать защиту". 3. Наблюдать crash. Ожидаемый результат: активация защиты. Фактический: вылет в меню телефона. Приложен лог ошибки».
+      </div>
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+
+  <!-- Кнопка далее -->
+  <div class="next-button-container hidden" id="btn-next-container">
+    <button class="btn btn-next" onclick="goToNextSceneWithFade('scene9.html')">далее ➔</button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  let clickCount = 0;
+  let quizActive = false;
+  let speechTimers = [];
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Устанавливаем параллакс для фона тестирования
+    setupParallax('scene', 'bg-testing');
+
+    // Позиционируем телефоны относительно персонажей
+    positionPhones();
+
+    // Настраиваем викторину с правильным ответом "3" (профессиональный баг-репорт)
+    setupQuiz('quiz-container', '3', function() {
+      document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+      document.getElementById('btn-next-container').classList.remove('hidden');
+
+      // Добавляем эффект исправления бага
+      document.getElementById('critical-badge').style.animation = 'none';
+      document.getElementById('critical-badge').style.opacity = '0.5';
+      document.getElementById('critical-badge').innerHTML = '✅ BUG FIXED!';
+
+      // Обновляем чек-лист
+      const checkboxes = document.querySelectorAll('.bug-checkbox');
+      checkboxes[3].classList.add('checked');
+    });
+
+    // Показываем чек-лист и бейдж сразу
+    setTimeout(() => {
+      document.getElementById('bug-checklist').classList.remove('hidden');
+      document.getElementById('critical-badge').classList.remove('hidden');
+    }, 500);
+  });
+
+  function positionPhones() {
+    // Функция для позиционирования телефонов относительно персонажей
+    // Будет вызвана после появления персонажей
+    const tanya = document.getElementById('character-tanya-test');
+    const evelina = document.getElementById('character-evelina');
+    const phoneTanya = document.getElementById('phone-tanya');
+    const phoneEvelina = document.getElementById('phone-evelina');
+
+    if (tanya && evelina) {
+      // Примерные координаты (можно уточнить под ваши спрайты)
+      phoneTanya.style.left = '12%';
+      phoneTanya.style.bottom = '25%';
+
+      phoneEvelina.style.right = '12%';
+      phoneEvelina.style.bottom = '25%';
+    }
+  }
+
+  function clearSpeechTimers() {
+    speechTimers.forEach(timer => clearTimeout(timer));
+    speechTimers = [];
+  }
+
+  function handleSceneClick() {
+    const tanya = document.getElementById('character-tanya-test');
+    const evelina = document.getElementById('character-evelina');
+    const phoneTanya = document.getElementById('phone-tanya');
+    const phoneEvelina = document.getElementById('phone-evelina');
+
+    // Если викторина активна, не обрабатываем клики на сцену
+    if (quizActive) return;
+
+    clickCount++;
+
+    if (clickCount === 1) {
+      if (tanya.classList.contains('hidden') && evelina.classList.contains('hidden')) {
+        // Показываем обоих персонажей одновременно
+        showCharacter('character-tanya-test', 'left');
+        showCharacter('character-evelina', 'right');
+
+        // Показываем телефоны
+        setTimeout(() => {
+          phoneTanya.classList.remove('hidden');
+          phoneEvelina.classList.remove('hidden');
+        }, 500);
+
+        // Через 500мс показываем первое облако речи (Таня)
+        speechTimers.push(setTimeout(() => {
+          showElementWithAnimation('tanya-test-speech');
+        }, 500));
+
+        // Через 4 секунды показываем второе облако речи (Эвелина)
+        speechTimers.push(setTimeout(() => {
+          showElementWithAnimation('evelina-speech');
+        }, 4000));
+      }
+    }
+
+    if (clickCount === 2) {
+      // Прячем оба облака речи и показываем викторину
+      clearSpeechTimers();
+
+      setTimeout(() => {
+        hideElementWithAnimation('tanya-test-speech');
+        hideElementWithAnimation('evelina-speech');
+
+        // Небольшая задержка перед показом викторины
+        setTimeout(() => {
+          showQuiz('quiz-container');
+          quizActive = true; // Викторина стала активной
+        }, 300);
+      }, 500);
+    }
+  }
+
+  // Вешаем обработчик клика на всю сцену
+  document.getElementById('scene').addEventListener('click', function(e) {
+    // Не активируем при клике на кнопки или опции викторины
+    if (e.target.tagName === 'BUTTON' || e.target.closest('.quiz-option')) return;
+    handleSceneClick();
+  });
+
+  // Очищаем таймеры при уходе со страницы
+  window.addEventListener('beforeunload', function() {
+    clearSpeechTimers();
+  });
+</script>
+</body>
+</html>

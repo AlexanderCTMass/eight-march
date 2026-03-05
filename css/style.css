@@ -1,0 +1,619 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    background-color: #000;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: sceneAppear 2s ease forwards;
+}
+
+/* Анимация появления сцены из темноты */
+@keyframes sceneAppear {
+    0% {
+        opacity: 0;
+        filter: brightness(0);
+    }
+    100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* Класс для затемнения при переходе */
+.scene-fade-out {
+    animation: sceneDisappear 1s ease forwards !important;
+}
+
+@keyframes sceneDisappear {
+    0% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+    100% {
+        opacity: 0;
+        filter: brightness(0);
+    }
+}
+
+/* Фоны для каждой сцены */
+.bg-office { background-image: url('../images/scene1.png'); }
+.bg-zoom { background-image: url('../images/scene2.jpeg'); }
+.bg-miro { background-image: url('../images/scene2.png'); }
+.bg-cjm { background-image: url('../images/scene2.png'); }
+.bg-ux { background-image: url('../images/scene4.png'); }
+.bg-code { background-image: url('../images/scene5.png'); }
+.bg-dev { background-image: url('../images/scene7.jpeg'); }
+.bg-testing { background-image: url('../images/scene6.png');  }
+.bg-final { background-image: url('../images/scene1.png'); }
+.bg-final2 { background-image: url('../images/scene10.jpeg'); }
+
+/* Параллакс слой */
+.parallax-bg {
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.1s ease-out;
+    z-index: -1;
+}
+
+/* Персонажи */
+.character {
+    position: absolute;
+    bottom: 0;
+    height: 70vh;
+    max-height: 600px;
+    z-index: 10;
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: all 0.5s ease;
+    animation: idleFloat 3s ease-in-out infinite;
+}
+
+/* Анимация покачивания персонажа */
+@keyframes idleFloat {
+    0% {
+        transform: translateY(0) translateX(-50%);
+    }
+    50% {
+        transform: translateY(-10px) translateX(-50%);
+    }
+    100% {
+        transform: translateY(0) translateX(-50%);
+    }
+}
+
+.character-left {
+    left: 5%;
+    transform: translateX(-100%);
+}
+
+.character-right {
+    right: 5%;
+    transform: translateX(100%);
+}
+
+.character-center {
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+}
+
+.character-bottom {
+    bottom: 0;
+    transform: translateY(100%);
+}
+
+.character-sm {
+    height: 40vh;
+}
+
+.character-visible-left {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+    animation: idleFloat 3s ease-in-out infinite;
+}
+
+.character-visible-right {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+    animation: idleFloat 3s ease-in-out infinite;
+}
+
+.character-visible-center {
+    transform: translateX(-50%) translateY(0) !important;
+    opacity: 1 !important;
+    animation: idleFloat 3s ease-in-out infinite;
+}
+
+.character-visible-bottom {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    animation: idleFloat 3s ease-in-out infinite;
+}
+
+/* Анимация выхода персонажа */
+.character-exit-left {
+    animation: exitToLeft 0.5s ease forwards !important;
+}
+
+.character-exit-right {
+    animation: exitToRight 0.5s ease forwards !important;
+}
+
+.character-exit-bottom {
+    animation: exitToBottom 0.5s ease forwards !important;
+}
+
+@keyframes exitToLeft {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+@keyframes exitToRight {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes exitToBottom {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+/* Облако речи */
+.speech-bubble {
+    position: absolute;
+    background-color: white;
+    color: black;
+    padding: 15px 25px;
+    border-radius: 30px;
+    border: 2px solid #000;
+    font-size: 18px;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 20;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 15px solid white;
+    border-top-color: white;
+    filter: drop-shadow(0 2px 1px #000);
+}
+
+.speech-bubble-visible {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+
+.speech-bubble-left {
+    left: 10%;
+    top: 20%;
+}
+
+.speech-bubble-left::after {
+    left: 30%;
+}
+
+.speech-bubble-right {
+    right: 10%;
+    top: 20%;
+}
+
+.speech-bubble-right::after {
+    left: auto;
+    right: 30%;
+}
+
+.speech-bubble-center {
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    top: 15%;
+}
+
+.speech-bubble-center.speech-bubble-visible {
+    transform: translateX(-50%) scale(1);
+}
+
+/* Кнопки */
+.button-container {
+    position: absolute;
+    bottom: 20%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    z-index: 30;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.button-container-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: all !important;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #45a049;
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.btn-secondary {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #d32f2f;
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.btn-next {
+    background-color: #2196F3;
+    color: white;
+    font-size: 20px;
+    padding: 10px 30px;
+    bottom: 10%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) scale(1);
+    transition: all 0.3s;
+}
+
+.btn-next:hover {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Специально для убегающей кнопки */
+.btn-bounce {
+    position: relative;
+    transition: all 0.1s ease;
+}
+
+/* Интерактивные викторины */
+.quiz-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    z-index: 40;
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+    border: 3px solid #333;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.quiz-container-visible {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    pointer-events: all !important;
+}
+
+.quiz-question {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quiz-option {
+    padding: 15px 20px;
+    font-size: 18px;
+    background-color: #f0f0f0;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    transform: translateX(0);
+}
+
+.quiz-option:hover {
+    background-color: #e0e0e0;
+    transform: translateX(10px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.quiz-option.correct {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #2e7d32;
+    animation: correctPulse 0.5s ease;
+}
+
+@keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.quiz-option.incorrect {
+    background-color: #f44336;
+    color: white;
+    border-color: #b71c1c;
+    opacity: 0.7;
+    animation: incorrectShake 0.5s ease;
+}
+
+@keyframes incorrectShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+.quiz-feedback {
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 10px;
+    display: none;
+    animation: feedbackAppear 0.3s ease;
+}
+
+@keyframes feedbackAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quiz-feedback.show {
+    display: block;
+}
+
+.feedback-correct {
+    background-color: #C8E6C9;
+    color: #2e7d32;
+}
+
+.feedback-incorrect {
+    background-color: #FFCDD2;
+    color: #b71c1c;
+}
+
+/* Анимации для появления элементов */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInBottom {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Спецэффекты */
+/* Эффект матрицы на весь экран */
+.code-rain {
+    position: fixed; /* меняем с absolute на fixed */
+    top: 0;
+    left: 0;
+    width: 100vw; /* вся ширина окна */
+    height: 100vh; /* вся высота окна */
+    pointer-events: none;
+    z-index: 2; /* выше фона, но ниже контента */
+    opacity: 0.4; /* немного прозрачности */
+    overflow: hidden;
+}
+
+.code-line {
+    position: absolute;
+    color: #0f0;
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    white-space: nowrap;
+    animation: matrix 3s linear infinite;
+    text-shadow: 0 0 8px #0f0; /* усилим свечение */
+    will-change: transform; /* оптимизация производительности */
+}
+
+/* Увеличим интенсивность анимации */
+@keyframes matrix {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh); /* на всю высоту */
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    animation: confetti 3s linear infinite;
+    z-index: 100;
+}
+
+@keyframes confetti {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Служебные */
+.hidden {
+    display: none !important;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.next-button-container {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 99999999;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.next-button-container-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: all !important;
+}
+
+/* Затемняющий слой для переходов */
+.fade-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 999;
+}
+
+.fade-overlay-visible {
+    opacity: 1;
+    pointer-events: all;
+}

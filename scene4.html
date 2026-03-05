@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест 2 ярда - Сцена 4</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #olesya-speech {
+      max-width: 700px;
+      text-wrap: auto;
+    }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <!-- Параллакс фон будет добавлен скриптом -->
+
+  <!-- Персонаж Олеся -->
+  <img src="images/character_olesya.png"
+       class="character character-left hidden"
+       id="character-olesya"
+       alt="Олеся"
+       style="left: 20%;">
+
+  <!-- Облако речи -->
+  <div class="speech-bubble speech-bubble-left hidden" id="olesya-speech">
+    Привет, команда! Я тут прошлась по пути клиента. Представьте: мужик 7 марта забегает в цветочный ларёк. У него стресс, он ничего не понимает в цветах, и ему нужно, чтобы букет дожил до 8-го утра хотя бы. Где у нас в его пути возникает самая острая потребность в нашем продукте?
+  </div>
+
+  <!-- Викторина -->
+  <div class="quiz-container hidden" id="quiz-container">
+    <div class="quiz-question">
+      На каком этапе CJM мужчина с наибольшей вероятностью согласится купить «защиту от завядания»?
+    </div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="1" data-feedback="Рано, он еще не видит продукт!">
+        1. Осознание потребности: Когда вспоминает, что завтра 8 марта, а денег на новые цветы уже нет.
+      </div>
+      <div class="quiz-option" data-value="2" data-feedback="Точно! Это момент истины. Он держит в руках цветы, которые уже через 6 часов могут завянуть. Боль здесь максимальна, и решение продается как страховка прямо у кассы!">
+        2. Поиск решения: Когда стоит у прилавка, смотрит на уже срезанные цветы и думает: «Доживут ли они до утра 8-го?»
+      </div>
+      <div class="quiz-option" data-value="3" data-feedback="Поздно! Цветы уже подарены. Мы не спасли ситуацию, а могли бы получить плохой отзыв. Наша задача — спасти его до момента вручения!">
+        3. Покупка: Когда уже дарит цветы девушке и видит, что она ставит их в вазу.
+      </div>
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+
+  <!-- Кнопка далее -->
+  <div class="next-button-container hidden" id="btn-next-container">
+    <button class="btn btn-next" onclick="goToNextSceneWithFade('scene5.html')">далее</button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  let clickCount = 0;
+  let quizActive = false;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Устанавливаем параллакс для фона CJM
+    setupParallax('scene', 'bg-cjm');
+
+    // Настраиваем викторину с правильным ответом "2"
+    setupQuiz('quiz-container', '2', function() {
+      document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+      document.getElementById('btn-next-container').classList.remove('hidden');
+    });
+  });
+
+  function handleSceneClick() {
+    const character = document.getElementById('character-olesya');
+
+    // Если викторина активна, не обрабатываем клики на сцену
+    if (quizActive) return;
+
+    clickCount++;
+
+    if (clickCount === 1) {
+      if (character.classList.contains('hidden')) {
+        // Показываем персонажа Олесю с правой стороны
+        showCharacter('character-olesya', 'left');
+
+        // Через 500мс показываем облако речи
+        setTimeout(() => {
+          showElementWithAnimation('olesya-speech');
+        }, 500);
+      }
+    }
+
+    if (clickCount === 2) {
+      // Прячем речь и показываем викторину
+      setTimeout(() => {
+        hideElementWithAnimation('olesya-speech');
+        showQuiz('quiz-container');
+        quizActive = true; // Викторина стала активной
+      }, 500);
+    }
+  }
+
+  // Вешаем обработчик клика на всю сцену
+  document.getElementById('scene').addEventListener('click', handleSceneClick);
+</script>
+</body>
+</html>

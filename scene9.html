@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест 2 ярда - Сцена 9: График доходов</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Стили для графика доходов */
+    .chart-container {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      border: 3px solid #4CAF50;
+      z-index: 20;
+      animation: chartAppear 1.5s ease forwards;
+    }
+
+    @keyframes chartAppear {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    .chart-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .chart-title span {
+      color: #4CAF50;
+      font-size: 32px;
+    }
+
+    .chart-grid {
+      position: relative;
+      height: 250px;
+      background: linear-gradient(to bottom, #f5f5f5 0%, #e0e0e0 100%);
+      border: 2px solid #999;
+      border-radius: 10px;
+      padding: 20px 10px 10px 10px;
+      margin-bottom: 20px;
+    }
+
+    .chart-bars {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 200px;
+    }
+
+    .bar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 60px;
+    }
+
+    .bar {
+      width: 40px;
+      background: linear-gradient(to top, #2196F3, #64B5F6);
+      border-radius: 8px 8px 0 0;
+      transition: height 1.5s ease;
+      position: relative;
+      box-shadow: 0 -2px 10px rgba(33, 150, 243, 0.5);
+      animation: barRise 1.5s ease forwards;
+      height: 0;
+    }
+
+    @keyframes barRise {
+      from { height: 0; }
+      to { height: var(--target-height); }
+    }
+
+    .bar-label {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    .bar-value {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 15px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      animation: valueAppear 0.5s ease 1.5s forwards;
+    }
+
+    @keyframes valueAppear {
+      to { opacity: 1; }
+    }
+
+    .target-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #f44336, transparent);
+      border-top: 2px dashed #f44336;
+      z-index: 5;
+    }
+
+    .target-label {
+      position: absolute;
+      right: 10px;
+      top: -25px;
+      background: #f44336;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .chart-footer {
+      text-align: center;
+      font-size: 20px;
+      color: #4CAF50;
+      font-weight: bold;
+      margin-top: 15px;
+      animation: footerPulse 2s infinite;
+    }
+
+    @keyframes footerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Контейнер для всех персонажей */
+    .characters-grid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40vh;
+      z-index: 10;
+    }
+
+    /* Финальные речи */
+    .final-speech {
+      position: absolute;
+      background: white;
+      color: black;
+      padding: 15px 25px;
+      border-radius: 30px;
+      border: 2px solid #4CAF50;
+      font-size: 18px;
+      max-width: 400px;
+      text-wrap: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      z-index: 30;
+      animation: speechFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes speechFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    #igor-speech-final {
+      top: 20%;
+      left: 15%;
+    }
+
+    #olya-speech-final {
+      top: 20%;
+      right: 15%;
+    }
+
+    /* Конфетти контейнер */
+    #confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Кнопка перехода на финальную сцену */
+    #final-button-container {
+      bottom: 15%;
+      z-index: 40;
+    }
+
+    #btn-to-final {
+      font-size: 36px;
+      padding: 25px 60px;
+      background: linear-gradient(45deg, #4CAF50, #45a049);
+      border: 3px solid white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: buttonPulse 2s infinite;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #btn-to-final:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    @keyframes buttonPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Анимация для появления персонажей */
+    .character-final {
+      position: absolute;
+      bottom: 0;
+      height: 30vh;
+      max-height: 250px;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: characterFinalAppear 0.5s ease forwards;
+    }
+
+    @keyframes characterFinalAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Позиционирование всех персонажей */
+    .char-left-1 { left: 5%; animation-delay: 0.1s; }
+    .char-left-2 { left: 15%; animation-delay: 0.2s; }
+    .char-left-3 { left: 25%; animation-delay: 0.3s; }
+    .char-left-4 { left: 35%; animation-delay: 0.4s; }
+    .char-left-5 { left: 45%; animation-delay: 0.5s; }
+    .char-right-1 { right: 5%; animation-delay: 0.1s; }
+    .char-right-2 { right: 15%; animation-delay: 0.2s; }
+    .char-right-3 { right: 25%; animation-delay: 0.3s; }
+    .char-right-4 { right: 35%; animation-delay: 0.4s; }
+    .char-right-5 { right: 45%; animation-delay: 0.5s; }
+
+    /* Стикеры */
+    .sticker {
+      position: absolute;
+      font-size: 24px;
+      animation: stickerFloat 3s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .sticker-1 { top: 10%; left: 10%; animation-delay: 0s; }
+    .sticker-2 { top: 15%; right: 10%; animation-delay: 0.5s; }
+    .sticker-3 { bottom: 50%; left: 20%; animation-delay: 1s; }
+
+    /* Индикатор перехода */
+    .transition-hint {
+      position: absolute;
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 18px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.3);
+      padding: 8px 20px;
+      border-radius: 40px;
+      backdrop-filter: blur(5px);
+      border: 1px solid white;
+      z-index: 45;
+      animation: hintPulse 2s infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <!-- Параллакс фон -->
+
+  <!-- Конфетти контейнер -->
+  <div id="confetti-container"></div>
+
+  <!-- График доходов -->
+  <div class="chart-container" id="chart-container">
+    <div class="chart-title">
+      📈 Доходы от продукта <span>"Защита цветов"</span>
+    </div>
+    <div class="chart-grid">
+      <div class="target-line" style="bottom: 70%;">
+        <span class="target-label">Цель: 2 ярда 🎯</span>
+      </div>
+      <div class="chart-bars">
+        <div class="bar-container">
+          <div class="bar" id="bar-jan" style="--target-height: 80px"></div>
+          <div class="bar-value" id="value-jan">0.8 ярда</div>
+          <div class="bar-label">Янв</div>
+        </div>
+        <div class="bar-container">
+          <div class="bar" id="bar-feb" style="--target-height: 120px"></div>
+          <div class="bar-value" id="value-feb">1.2 ярда</div>
+          <div class="bar-label">Фев</div>
+        </div>
+        <div class="bar-container">
+          <div class="bar" id="bar-mar" style="--target-height: 220px; background: linear-gradient(to top, #4CAF50, #8BC34A);"></div>
+          <div class="bar-value" id="value-mar">2.4 ярда</div>
+          <div class="bar-label">Март</div>
+        </div>
+        <div class="bar-container">
+          <div class="bar" id="bar-apr" style="--target-height: 150px"></div>
+          <div class="bar-value" id="value-apr">1.5 ярда</div>
+          <div class="bar-label">Апр</div>
+        </div>
+        <div class="bar-container">
+          <div class="bar" id="bar-may" style="--target-height: 100px"></div>
+          <div class="bar-value" id="value-may">1.0 ярда</div>
+          <div class="bar-label">Май</div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-footer">
+      🔥 Февраль + Март = 3.6 ярда! Цель ПЕРЕВЫПОЛНЕНА! 🔥
+    </div>
+  </div>
+
+  <!-- Стикеры для атмосферы -->
+  <div class="sticker sticker-1">💐</div>
+  <div class="sticker sticker-2">🎉</div>
+  <div class="sticker sticker-3">💰</div>
+
+  <!-- Все персонажи -->
+  <div class="characters-grid">
+    <!-- Игорь (слева) -->
+    <img src="images/character_igor.png"
+         class="character-final char-left-1"
+         id="character-igor"
+         alt="Игорь">
+
+    <!-- Таня (методолог) -->
+    <img src="images/character_tanya.png"
+         class="character-final char-left-2"
+         id="character-tanya"
+         alt="Таня">
+
+    <!-- Олеся -->
+    <img src="images/character_olesya.png"
+         class="character-final char-left-3"
+         id="character-olesya"
+         alt="Олеся">
+
+    <!-- Настя -->
+    <img src="images/character_nastya.png"
+         class="character-final char-left-4"
+         id="character-nastya"
+         alt="Настя">
+
+    <!-- Катя -->
+    <img src="images/character_katya.png"
+         class="character-final char-left-5"
+         id="character-katya"
+         alt="Катя">
+
+    <!-- Оля (справа, центр) -->
+    <img src="images/character_olya.png"
+         class="character-final char-right-1"
+         id="character-olya"
+         alt="Оля">
+
+    <!-- Маша -->
+    <img src="images/character_masha.png"
+         class="character-final char-right-2"
+         id="character-masha"
+         alt="Маша">
+
+
+    <!-- Таня (тестировщик) -->
+    <img src="images/character_tanya_test.png"
+         class="character-final char-right-4"
+         id="character-tanya-test"
+         alt="Таня тестировщик">
+
+    <!-- Эвелина -->
+    <img src="images/character_evelina.png"
+         class="character-final char-right-5"
+         id="character-evelina"
+         alt="Эвелина">
+  </div>
+
+  <!-- Облака речи -->
+  <div class="final-speech hidden" id="igor-speech-final" style="top:60%">
+    💬 НЕВЕРОЯТНО! 2 ярда за неделю! Оля, я знал, что твоя команда справится!
+  </div>
+
+  <div class="final-speech hidden" id="olya-speech-final" style="top:60%">
+    💬 Это всё командная работа! С наступающим 8 марта, коллеги! Продукт в продаже, цветы не вянут, кэш на счетах!
+  </div>
+
+  <!-- Кнопка перехода на финальную сцену 10 -->
+  <div class="button-container hidden" id="final-button-container" style="bottom:0%">
+    <button class="btn btn-primary" id="btn-to-final" >
+      🎉 Завершить и перейти к финальному поздравлению 🎉
+    </button>
+  </div>
+
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  let clickCount = 0;
+  let speechesShown = false;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Устанавливаем параллакс для финального фона
+    setupParallax('scene', 'bg-final');
+
+    // Создаем конфетти
+    createConfetti('confetti-container', 150);
+
+    // Анимируем столбцы графика
+    animateBars();
+
+    // Показываем финальную кнопку через 3 секунды
+    setTimeout(() => {
+      document.getElementById('final-button-container').classList.remove('hidden');
+      document.getElementById('final-button-container').classList.add('button-container-visible');
+
+      // Показываем подсказку
+      setTimeout(() => {
+        document.getElementById('transition-hint').classList.remove('hidden');
+      }, 500);
+    }, 3000);
+  });
+
+  function animateBars() {
+    // Устанавливаем высоту столбцов через CSS переменные
+    const bars = document.querySelectorAll('.bar');
+    bars.forEach(bar => {
+      bar.style.height = 'var(--target-height)';
+    });
+  }
+
+  function handleSceneClick() {
+    if (speechesShown) return;
+
+    clickCount++;
+
+    if (clickCount === 1) {
+      // Показываем речи персонажей
+      document.getElementById('igor-speech-final').classList.remove('hidden');
+      document.getElementById('olya-speech-final').classList.remove('hidden');
+      speechesShown = true;
+
+      // Добавляем еще конфетти
+      createConfetti('confetti-container', 50);
+    }
+  }
+
+  // Функция перехода на сцену 10
+  function goToFinalScene() {
+    // Затемнение и переход на сцену 10
+    const overlay = document.createElement('div');
+    overlay.className = 'fade-overlay';
+    document.body.appendChild(overlay);
+
+    setTimeout(() => {
+      overlay.classList.add('fade-overlay-visible');
+    }, 10);
+
+    setTimeout(() => {
+      window.location.href = 'scene10.html';
+    }, 1000);
+  }
+
+  // Обработка кнопки перехода
+  document.getElementById('btn-to-final').addEventListener('click', function(e) {
+    e.stopPropagation(); // Предотвращаем всплытие события
+
+    // Добавляем эффект нажатия
+    this.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+      this.style.transform = 'scale(1)';
+    }, 200);
+
+    // Переходим на финальную сцену
+    goToFinalScene();
+  });
+
+  // Вешаем обработчик клика на сцену
+  document.getElementById('scene').addEventListener('click', function(e) {
+    // Не активируем при клике на кнопку
+    if (e.target.tagName === 'BUTTON') return;
+    handleSceneClick();
+  });
+
+  // Добавляем эффект парящих цифр
+  function createFloatingNumbers() {
+    const numbers = ['2⃣', '💰', '🎯', '✅', '🚀', '💐', '🌸', '🌷', '🥂', '🎉'];
+    for (let i = 0; i < 10; i++) {
+      const num = document.createElement('div');
+      num.className = 'sticker';
+      num.style.position = 'absolute';
+      num.style.left = Math.random() * 100 + '%';
+      num.style.top = Math.random() * 100 + '%';
+      num.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      num.style.animation = `stickerFloat ${Math.random() * 3 + 2}s ease-in-out infinite`;
+      num.style.animationDelay = Math.random() * 2 + 's';
+      num.textContent = numbers[Math.floor(Math.random() * numbers.length)];
+      document.getElementById('scene').appendChild(num);
+    }
+  }
+
+  // Запускаем дополнительные эффекты
+  setTimeout(createFloatingNumbers, 2000);
+</script>
+</body>
+</html>

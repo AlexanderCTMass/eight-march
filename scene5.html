@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест 2 ярда - Сцена 5</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #nastya-speech, #katya-speech {
+      max-width: 600px;
+      text-wrap: auto;
+    }
+
+    #nastya-speech {
+      top: 15%;
+      left: 15%;
+    }
+
+    #katya-speech {
+      top: 15%;
+      right: 15%;
+    }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <!-- Параллакс фон будет добавлен скриптом -->
+
+  <!-- Персонаж Настя (слева) -->
+  <img src="images/character_nastya.png"
+       class="character character-left hidden character-sm"
+       id="character-nastya"
+       alt="Настя"
+       style="left: 20%;"
+  >
+
+  <!-- Персонаж Катя (справа) -->
+  <img src="images/character_katya.png"
+       class="character character-right hidden character-sm"
+       id="character-katya"
+       alt="Катя">
+
+  <!-- Облака речи -->
+  <div class="speech-bubble speech-bubble-left hidden" id="nastya-speech" style="left: 10%;top:40%">
+    Мы нарисовали приложение! Там можно сканировать QR-код на упаковке с порошком и получать пуш-уведомление: "Пора менять воду!" или "Цветы хотят пить!"
+  </div>
+
+  <div class="speech-bubble speech-bubble-right hidden" id="katya-speech" style="right: 10%;top:30%">
+    Но есть дилемма. Мы не знаем, как лучше сделать онбординг (первый экран, который видит пользователь). Что важнее показать мужику, который только что купил наш порошок в спешке?
+  </div>
+
+  <!-- Викторина -->
+  <div class="quiz-container hidden" id="quiz-container">
+    <div class="quiz-question">
+      Какой вариант первого экрана (onboarding) конвертирует лучше с точки зрения UX?
+    </div>
+    <div class="quiz-options">
+      <div class="quiz-option" data-value="1" data-feedback="Красиво, но не понятно. Пользователь в стрессе, ему некогда любоваться. Нам нужно снижать когнитивную нагрузку.">
+        Вариант А: Красивая анимация цветка, который распускается, и кнопка «Начать».
+      </div>
+      <div class="quiz-option" data-value="2" data-feedback="Да! Молодцы. Максимально простая и быстрая инструкция. Мы убираем страх 'сломать всё' у неподготовленного пользователя!">
+        Вариант Б: Понятная инструкция из трех шагов: 1. Открой пакетик. 2. Высыпь в воду. 3. Поставь цветы. Кнопка «Понятно, погнали!».
+      </div>
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+
+  <!-- Кнопка далее -->
+  <div class="next-button-container hidden" id="btn-next-container">
+    <button class="btn btn-next" onclick="goToNextSceneWithFade('scene6.html')">далее</button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  let clickCount = 0;
+  let quizActive = false;
+  let speechTimers = [];
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Устанавливаем параллакс для фона UX
+    setupParallax('scene', 'bg-ux');
+
+    // Настраиваем викторину с правильным ответом "2" (вариант Б)
+    setupQuiz('quiz-container', '2', function() {
+      document.getElementById('btn-next-container').classList.add('next-button-container-visible');
+      document.getElementById('btn-next-container').classList.remove('hidden');
+    });
+  });
+
+  function clearSpeechTimers() {
+    speechTimers.forEach(timer => clearTimeout(timer));
+    speechTimers = [];
+  }
+
+  function handleSceneClick() {
+    const nastya = document.getElementById('character-nastya');
+    const katya = document.getElementById('character-katya');
+
+    // Если викторина активна, не обрабатываем клики на сцену
+    if (quizActive) return;
+
+    clickCount++;
+
+    if (clickCount === 1) {
+      if (nastya.classList.contains('hidden') && katya.classList.contains('hidden')) {
+        // Показываем обоих персонажей одновременно
+        showCharacter('character-nastya', 'left');
+        showCharacter('character-katya', 'right');
+
+        // Через 500мс показываем первое облако речи (Настя)
+        speechTimers.push(setTimeout(() => {
+          showElementWithAnimation('nastya-speech');
+        }, 500));
+
+        // Через 4 секунды показываем второе облако речи (Катя)
+        speechTimers.push(setTimeout(() => {
+          showElementWithAnimation('katya-speech');
+        }, 7000));
+      }
+    }
+
+    if (clickCount === 2) {
+      // Прячем оба облака речи и показываем викторину
+      clearSpeechTimers();
+
+      setTimeout(() => {
+        hideElementWithAnimation('nastya-speech');
+        hideElementWithAnimation('katya-speech');
+
+        // Небольшая задержка перед показом викторины
+        setTimeout(() => {
+          showQuiz('quiz-container');
+          quizActive = true; // Викторина стала активной
+        }, 300);
+      }, 500);
+    }
+  }
+
+  // Вешаем обработчик клика на всю сцену
+  document.getElementById('scene').addEventListener('click', handleSceneClick);
+
+  // Очищаем таймеры при уходе со страницы
+  window.addEventListener('beforeunload', function() {
+    clearSpeechTimers();
+  });
+</script>
+</body>
+</html>
